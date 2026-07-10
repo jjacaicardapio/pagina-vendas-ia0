@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="O melhor açaí da região! Peça agora e saboreie nossas opções tradicionais e especiais.">
+    <title>JJ Açaí | Cardápio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header class="header slide-down">
+        <div class="container">
+            <h1 class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo_header.jpg" alt="Logo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                JJ <span>Açaí</span>
+            </h1>
+            <button onclick="toggleCart()" class="btn btn-outline">🛒 Carrinho (<span id="header-cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <!-- Floating Cart Button -->
+    <div id="cart-btn" class="cart-btn" onclick="toggleCart()">
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h2>Seu Pedido</h2>
+            <button onclick="toggleCart()" class="close-cart">✖</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- JS injects items here -->
+            <p class="empty-cart">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">R$ 0,00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openCheckout()">Avançar para Entrega</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="checkout-modal">
+        <div class="checkout-content glass fade-up">
+            <h2>Finalizar Pedido</h2>
+            <div class="form-group">
+                <label>Nome Completo:</label>
+                <input type="text" id="cliente-nome" placeholder="Ex: João Silva" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Forma de Entrega:</label>
+                <div class="options-grid">
+                    <label class="option-card">
+                        <input type="radio" name="tipo_entrega" value="Delivery" checked onchange="toggleAddress(true)">
+                        <span class="option-content">🛵 Delivery</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="tipo_entrega" value="Retirada no Local" onchange="toggleAddress(false)">
+                        <span class="option-content">🚶‍♂️ Retirar no Local</span>
+                    </label>
+                </div>
+            </div>
+            <div class="form-group" id="endereco-group">
+                <label>Endereço de Entrega:</label>
+                <textarea id="cliente-endereco" rows="2" placeholder="Rua, Número, Bairro, Referência" class="input-field"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Forma de Pagamento:</label>
+                <select id="cliente-pagamento" class="input-field">
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão (Maquininha)">Cartão de Crédito/Débito (Maquininha)</option>
+                    <option value="Dinheiro">Dinheiro (Levar troco)</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeCheckout()">Voltar</button>
+                <button class="btn btn-whatsapp" style="flex: 2; border-radius: 12px; padding: 12px;" onclick="finalizarPedido()">Enviar 📲</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-content fade-in-left">
+                <img src="assets/logo_jj.jpg" alt="Logo JJ Açaí" style="width: 100%; max-width: 350px; margin: 0 auto 24px auto; border-radius: 50%; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                <div class="store-info-badges" style="margin-bottom: 24px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                    <span class="badge" style="background: rgba(37, 211, 102, 0.2); color: #25D366; border-color: #25D366; margin: 0; text-transform: none;">🟢 Aberto Agora</span>
+                    <span class="badge" style="margin: 0; text-transform: none;">🛵 Entrega Rápida</span>
+                    <span class="badge" style="margin: 0; text-transform: none;">💳 Aceitamos Pix/Cartão</span>
+                </div>
+                <h2 class="hero-title" style="text-align: center;">Energia pura em cada <span>colherada</span></h2>
+                <p class="hero-desc">Refrescante, cremoso e montado do seu jeito. Adicione ao carrinho e faça seu pedido direto pelo site.</p>
+                <div class="hero-actions">
+                    <a href="#combos" class="btn btn-primary">Ver Cardápio</a>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Navigation -->
+        <nav class="category-nav">
+            <div class="container">
+                <ul class="category-list">
+                    <li><a href="#combos">💥 Promoções</a></li>
+                    <li><a href="#garrafas">🍾 Garrafas</a></li>
+                    <li><a href="#copos-puro">🥣 Açaí Puro</a></li>
+                    <li><a href="#prontos">✨ Copos Prontos</a></li>
+                    <li><a href="#montar">🎨 Monte seu Copo</a></li>
+                    <li><a href="#barcas">🛥️ Barcas</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- COMBOS -->
+        <section id="combos" class="special-section container" style="padding-top: 40px;">
+            <div class="section-header fade-up">
+                <h2>💥 Combos & Promoções</h2>
+                <p>As melhores ofertas para você e quem você ama!</p>
+            </div>
+            <div class="specials-grid">
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Promoção 2 Combo Casal 500ml</h3>
+                        <p>2 Copos de 500ml</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 34,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Promoção 2 Combo Casal 500ml', 34.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Combo Casal 550ml</h3>
+                        <p>2 Copos de 550ml</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 44,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Combo Casal 550ml', 44.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Copo 1 Combo Casal 440ml</h3>
+                        <p>2 Copos de 440ml</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 38,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Copo 1 Combo Casal 440ml', 38.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Copo 2 Combo Casal 400ml</h3>
+                        <p>2 Copos de 400ml</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 42,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Copo 2 Combo Casal 400ml', 42.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>2 Copos 500ml Especial</h3>
+                        <p>Açaí, Creme de avelã, Leite Condensado, leite em pó</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 45,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('2 Copos 500ml Especial', 45.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up esgotado">
+                    <div class="special-info">
+                        <h3>2 Copos 400ml Especial <span class="badge-esgotado">Esgotado</span></h3>
+                        <p>Açaí, Creme de avelã, Leite Condensado, leite em pó</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 35,99</span>
+                            <button class="btn btn-add" disabled>Esgotado</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Combo 2 Açaí 330ml</h3>
+                        <p>Leite em pó e leite condensado</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 24,00</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Combo 2 Açaí 330ml', 24.00)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>2 Açaí Copo 440ml</h3>
+                        <p>Paçoca e Leite condensado</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 28,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('2 Açaí Copo 440ml', 28.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Combo 2 Açaí 550ml</h3>
+                        <p>Leite em pó e leite condensado</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 34,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Combo 2 Açaí 550ml', 34.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GARRAFAS -->
+        <section id="garrafas" class="special-section container" style="padding-top: 40px;">
+            <div class="section-header fade-up">
+                <h2>🍾 Açaí na Garrafa</h2>
+                <p>Prático, rápido e delicioso.</p>
+            </div>
+            <div class="specials-grid">
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Garrafa 500ml Especial</h3>
+                        <p>Açaí, Creme de avelã, Leite condensado, Leite em pó</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 34,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Garrafa 500ml Especial', 34.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Garrafa Tradicional</h3>
+                        <p>Açaí, Leite condensado, Leite em pó</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 22,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Garrafa Tradicional', 22.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PURO -->
+        <section id="copos-puro" class="menu-section container" style="padding-top: 40px;">
+            <div class="section-header fade-up">
+                <h2>🥣 Copo de Açaí (Puro)</h2>
+                <p>Açaí puro e natural, sem acompanhamentos.</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card glass fade-up">
+                    <div class="card-size">330 ml</div>
+                    <div class="card-price">
+                        R$ 14,00
+                        <button class="btn btn-add-small" onclick="adicionarItem('Açaí Puro 330ml', 14.00)">+</button>
+                    </div>
+                </div>
+                <div class="menu-card glass fade-up">
+                    <div class="card-size">440 ml</div>
+                    <div class="card-price">
+                        R$ 24,00
+                        <button class="btn btn-add-small" onclick="adicionarItem('Açaí Puro 440ml', 24.00)">+</button>
+                    </div>
+                </div>
+                <div class="menu-card glass fade-up">
+                    <div class="card-size">550 ml</div>
+                    <div class="card-price">
+                        R$ 28,00
+                        <button class="btn btn-add-small" onclick="adicionarItem('Açaí Puro 550ml', 28.00)">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRONTOS -->
+        <section id="prontos" class="special-section container" style="padding-top: 40px;">
+            <div class="section-header fade-up">
+                <h2>✨ Copos Prontos Montados</h2>
+                <p>Nossas criações favoritas para você.</p>
+            </div>
+            <div class="specials-grid">
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Açaí Lovers 300ml</h3>
+                        <p>Pura Paixão em Cada Colherada</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 26,00</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Açaí Lovers 300ml', 26.00)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Açaí Bravos 300ml</h3>
+                        <p>Com Leite Ninho e Leite Condensado</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 26,00</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Açaí Bravos 300ml', 26.00)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Açaí Brasileirinho 300ml</h3>
+                        <p>Sabor Que vai Te conquistar</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 26,00</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Açaí Brasileirinho 300ml', 26.00)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Açaí Litoral 300ml</h3>
+                        <p>Gostoso Igual Praia!</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 26,00</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Açaí Litoral 300ml', 26.00)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONTE SEU COPO -->
+        <section id="montar" class="special-section container" style="padding-top: 40px;">
+            <div class="section-header fade-up">
+                <h2>🎨 Monte seu Copo & Mais</h2>
+                <p>Personalize o seu açaí do seu jeito com os melhores ingredientes!</p>
+            </div>
+            
+            <div class="build-form glass fade-up">
+                <h3>Promoção - Açaí Premium (Monte seu Copo)</h3>
+                <form id="monte-copo-form">
+                    <div class="form-group">
+                        <label>1. Qual o tamanho? (Obrigatório)</label>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="radio" name="tamanho" value="300ml" data-preco="14.99" checked onchange="atualizarPrecoCopo()">
+                                <span class="option-content">
+                                    <span class="opt-title">300ml</span>
+                                    <span class="opt-price">R$ 14,99</span>
+                                </span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="tamanho" value="400ml" data-preco="18.99" onchange="atualizarPrecoCopo()">
+                                <span class="option-content">
+                                    <span class="opt-title">400ml</span>
+                                    <span class="opt-price">R$ 18,99</span>
+                                </span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="tamanho" value="500ml" data-preco="22.99" onchange="atualizarPrecoCopo()">
+                                <span class="option-content">
+                                    <span class="opt-title">500ml</span>
+                                    <span class="opt-price">R$ 22,99</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>2. Deseja descartáveis? (Obrigatório)</label>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="radio" name="talher" value="Talheres Sim" checked>
+                                <span class="option-content">🥄 Talheres Sim</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="talher" value="Talheres Não">
+                                <span class="option-content">❌ Talheres Não</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>3. Quantidade de Recheio (Obrigatório)</label>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="radio" name="recheio" value="Padrão da Loja" checked>
+                                <span class="option-content">Padrão da Loja</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="recheio" value="Pouco Recheio">
+                                <span class="option-content">Pouco Recheio</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="recheio" value="Muito Recheio">
+                                <span class="option-content">Muito Recheio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>4. Acompanhamento Frutas e Doces (0 até 5 opções)</label>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">Selecione no máximo 5 opções grátis.</p>
+                        <div class="options-grid checkbox-grid">
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Abacaxi" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Abacaxi</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Banana" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Banana</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Granola Tradicional" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Granola Tradicional</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Leite Condensado" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Leite Condensado</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Leite em pó" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Leite em pó</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Melão Amarelo" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Melão Amarelo</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Kiwi" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Kiwi</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Manga" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Manga</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Uva Verde" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Uva Verde</span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional" value="Farofa de paçoca" onchange="limiteAcompanhamentos(this)"> <span class="option-content">Farofa de paçoca</span></label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>5. Adicionais Extras (Pagos)</label>
+                        <div class="options-grid checkbox-grid">
+                            <label class="option-card"><input type="checkbox" name="adicional_pago" value="Ovomaltine" data-preco="6.00" onchange="atualizarPrecoCopo()"> <span class="option-content">Ovomaltine <small>+R$ 6,00</small></span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional_pago" value="Kitkat" data-preco="5.00" onchange="atualizarPrecoCopo()"> <span class="option-content">Kitkat <small>+R$ 5,00</small></span></label>
+                            <label class="option-card"><input type="checkbox" name="adicional_pago" value="Creme de Morango" data-preco="6.00" onchange="atualizarPrecoCopo()"> <span class="option-content">Creme de Morango <small>+R$ 6,00</small></span></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>6. Alguma Observação?</label>
+                        <textarea id="observacao" rows="3" placeholder="Ex: Separar a granola..."></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-whatsapp" onclick="adicionarCopoAoCarrinho()" style="width: 100%; border-radius: 12px; margin-top: 10px;">
+                        🛒 Adicionar ao Carrinho <span id="preco-copo-btn">- R$ 14,99</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- SALADA DE FRUTAS -->
+            <div class="specials-grid" style="margin-top: 40px;">
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Salada de Frutas</h3>
+                        <p>Refrescante e saudável</p>
+                        <div class="special-footer">
+                            <span class="price">R$ 14,99</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Salada de Frutas', 14.99)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- BARCAS -->
+        <section id="barcas" class="special-section container" style="padding-top: 40px; padding-bottom: 120px;">
+            <div class="section-header fade-up">
+                <h2>🛥️ Barcas</h2>
+            </div>
+            <div class="specials-grid">
+                <div class="special-card glass fade-up">
+                    <div class="special-info">
+                        <h3>Barca de Açaí</h3>
+                        <p>Até 5 Acompanhamentos, serve até 2 pessoas</p>
+                        <div class="special-footer">
+                            <span class="old-price">R$ 74,99</span>
+                            <span class="price">R$ 50,00</span>
+                            <button class="btn btn-add" onclick="adicionarItem('Barca de Açaí', 50.00)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="pedir" class="footer">
+        <div class="container footer-content fade-up">
+            <h2>Pronto para pedir?</h2>
+            <p>🚚 Entregamos na sua região de forma rápida e segura.</p>
+            <p style="margin-bottom: 20px; color: var(--primary-light);">Horário de Funcionamento: 14h às 23h</p>
+            <p class="copyright">© 2026 JJ Açaí. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
